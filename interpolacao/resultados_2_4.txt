@@ -1,0 +1,89 @@
+Questao (A)
+Estimando concentracao para o ano de 2005
+Pontos escolhidos: 1990, 2000, 2010, 2020
+
+  Grau 3 (4 pontos)
+    Metodo: Sistema Linear
+    Pontos: (1990, 335) (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = -29677530*x^0 +44342.28333*x^1 -22.085*x^2 +0.003666666667*x^3 
+    Metodo: Lagrange
+    Pontos: (1990, 335) (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = -29677530*x^0 +44342.28333*x^1 -22.085*x^2 +0.003666666667*x^3 
+    Metodo: Diferencas divididas
+    Pontos: (1990, 335) (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = -29677530*x^0 +44342.28333*x^1 -22.085*x^2 +0.003666666667*x^3 
+
+    Estimativa para 2005 (ppm):
+    Metodo               |       P(x) | Diferenca vs Sistema Linear
+    ---------------------|------------|---------------------------
+    Sistema Linear       |   379.7500 | 0.00e+00
+    Lagrange             |   379.7500 | 1.12e-08
+    Diferencas divididas |   379.7500 | 7.45e-09
+
+  Resposta: concentracao estimada para 2005 = 379.7500 ppm
+
+Questao (B)
+Estimando concentracao para o ano de 2008
+Valor observado: 381 ppm
+Segundo grau. Pontos escolhidos: 2000, 2010, 2020
+Terceiro grau. Pontos escolhidos: 1990, 2000, 2010, 2020
+
+  Grau 2 (3 pontos)
+    Metodo: Sistema Linear
+    Pontos: (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = +97270*x^0 -98.45*x^1 +0.025*x^2 
+    Metodo: Lagrange
+    Pontos: (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = +97270*x^0 -98.45*x^1 +0.025*x^2 
+    Metodo: Diferencas divididas
+    Pontos: (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = +97270*x^0 -98.45*x^1 +0.025*x^2 
+
+    Estimativa para 2008 (ppm):
+    Metodo               |       P(x) | Diferenca vs Sistema Linear
+    ---------------------|------------|---------------------------
+    Sistema Linear       |   384.0000 | 0.00e+00
+    Lagrange             |   384.0000 | 0.00e+00
+    Diferencas divididas |   384.0000 | 1.46e-11
+
+  Grau 3 (4 pontos)
+    Metodo: Sistema Linear
+    Pontos: (1990, 335) (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = -29677530*x^0 +44342.28333*x^1 -22.085*x^2 +0.003666666667*x^3 
+    Metodo: Lagrange
+    Pontos: (1990, 335) (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = -29677530*x^0 +44342.28333*x^1 -22.085*x^2 +0.003666666667*x^3 
+    Metodo: Diferencas divididas
+    Pontos: (1990, 335) (2000, 370) (2010, 388) (2020, 411) 
+    P(x) = -29677530*x^0 +44342.28333*x^1 -22.085*x^2 +0.003666666667*x^3 
+
+    Estimativa para 2008 (ppm):
+    Metodo               |       P(x) | Diferenca vs Sistema Linear
+    ---------------------|------------|---------------------------
+    Sistema Linear       |   384.7040 | 0.00e+00
+    Lagrange             |   384.7040 | 7.45e-09
+    Diferencas divididas |   384.7040 | 3.73e-09
+
+  Comparacao com o valor observado (381.0 ppm):
+  Grau     |       P(x) | Erro absoluto | Erro relativo
+  ---------|------------|--------------|-------------
+  2        |   384.0000 |       3.0000 | 0.7874%
+  3        |   384.7040 |       3.7040 | 0.9722%
+
+Questao (C)
+Determinando em que ano a concentracao atingiu 350 ppm
+Interpolacao de segundo grau com os 3 pontos mais proximos
+
+   Ano | Pontos utilizados        |     P(x) | Situacao
+  -----|--------------------------|----------|------------------
+  1991 | 1980, 1990, 2000         | 336.8350 | 
+  1992 | 1980, 1990, 2000         | 339.0400 | 
+  1993 | 1980, 1990, 2000         | 341.6150 | 
+  1994 | 1980, 1990, 2000         | 344.5600 | 
+  1995 | V1: 1990, 2000, 2010     | 354.6250 | atingiu/passou 350
+  1995 | V2: 1980, 1990, 2000     | 347.8750 | 
+
+  Resposta: a concentracao atinge 350 ppm em 1995
+  Primeira estimativa >= 350 ppm: 354.6250 ppm (V1: 1990, 2000, 2010)
+  Ou seja, o valor 350 esta entre 1994 e 1995.
+
