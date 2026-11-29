@@ -2,3 +2,13 @@ metricas.csv
 a.out
 linear-system/linear-system
 linear-system/gerar-b
+
+# Python / uv / Jupyter
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+
+# Binários compilados
+interpolacao/questao2_2
+interpolacao/questao2_3
+interpolacao/questao2_4
