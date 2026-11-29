@@ -1,0 +1,30 @@
+
+Interpolacao de f(x) = 1 / (1 + 25x^2) [0.0, 4.0]
+Teste: max|P(x_i) - y_i| <= 1e-08 nos pontos tabelados
+
+INTEPORPOLANDO COM O SISTEMA LINEAR =================================
+
+--- Grau n = 4 (5 pontos) ---
+  Metodo               | Tempo (us) |   Erro nos | Teste
+  ---------------------|------------|------------|----------------
+  Gauss (pivo parcial) |      0.802 |  7.841e-16 | OK
+  LU (pivo parcial)    |      0.964 |  7.841e-16 | OK
+  Gauss-Jacobi         |     58.263 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |     67.536 |  4.701e-12 | OK
+
+--- Grau n = 10 (11 pontos) ---
+  Metodo               | Tempo (us) |   Erro nos | Teste
+  ---------------------|------------|------------|----------------
+  Gauss (pivo parcial) |      1.606 |  5.756e-13 | OK
+  LU (pivo parcial)    |      1.856 |  5.756e-13 | OK
+  Gauss-Jacobi         |     60.104 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |  40373.344 |          - | SEM CONVERGENCIA
+
+--- Grau n = 15 (16 pontos) ---
+  Metodo               | Tempo (us) |   Erro nos | Teste
+  ---------------------|------------|------------|----------------
+  Gauss (pivo parcial) |      4.237 |  2.601e-09 | OK
+  LU (pivo parcial)    |      4.502 |  2.601e-09 | OK
+  Gauss-Jacobi         |    147.467 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |  64871.910 |          - | SEM CONVERGENCIA
+
