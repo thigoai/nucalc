@@ -4,7 +4,7 @@
 #include "funcoes.h"
 #include <stdbool.h>
 
-#define MAX_GRAU 10
+#define MAX_GRAU 15
 
 typedef struct {
   double x;
