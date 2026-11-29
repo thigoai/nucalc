@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "../algoritmos-de-interpolacao/lagrange.c"
+#include "../algoritmos-de-interpolacao/newton.c"
 #include "../algoritmos-de-interpolacao/linear-system.c"
 #include "funcoes.c"
 #include "interpolacao.c"
