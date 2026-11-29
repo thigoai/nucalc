@@ -1,2 +1,2 @@
-*.b linguist-vendored
-*.bf linguist-vendored
+*.b linguist-vendored=true
+*.bf linguist-vendored=true
