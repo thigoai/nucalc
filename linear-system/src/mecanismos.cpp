@@ -2,17 +2,13 @@
 #include <algorithm>
 #include <cmath>
 
-/*
- * Pseudocódigo — Retrosubstituição (resolve U x = b)
+/**
+ * @brief Resolve um sistema linear triangular superior por retrosubstituição.
  *
- * Entrada: A (triangular superior, n×n), b (n)
- * Saída:   x (n)
- *
- * x[n − 1] ← b[n − 1] / A[n − 1][n − 1]
- * para i = n − 2 até 0 (decrementando):
- *     s ← Σ_{j=i+1}^{n−1} A[i][j] · x[j]
- *     x[i] ← (b[i] − s) / A[i][i]
- * retorna x
+ * @param A Matriz triangular superior n x n.
+ * @param b Vetor de termos independentes de tamanho n.
+ * 
+ * @return Vetor solução de dimensão n.
  */
 Vetor retrosubstituicao(const Matriz &A, const Vetor &b) {
   size_t n = b.size();
@@ -33,16 +29,12 @@ Vetor retrosubstituicao(const Matriz &A, const Vetor &b) {
   return x;
 }
 
-/*
- * Pseudocódigo — Prosubstituição (resolve L y = b)
+/**
+ * @brief Resolve um sistema linear triangular inferior por substituição progressiva
  *
- * Entrada: L (triangular inferior, n×n), b (n)
- * Saída:   y (n)
- *
- * para i = 0 até n − 1:
- *     s ← Σ_{j=0}^{i−1} L[i][j] · y[j]
- *     y[i] ← (b[i] − s) / L[i][i]
- * retorna y
+ * @param L Matriz triangular inferior n x n.
+ * @param b Vetor de termos independentes de tamanho n.
+ * @return Vetor solução de dimensão n.
  */
 Vetor prosubstituicao(const Matriz &L, const Vetor &b) {
   size_t n = b.size();
@@ -61,16 +53,12 @@ Vetor prosubstituicao(const Matriz &L, const Vetor &b) {
   return y;
 }
 
-/*
- * Pseudocódigo — Norma infinito
+/**
+ * @brief Calcula maior valor absoluto de um vetor.
  *
- * Entrada: v (n)
- * Saída:   ‖v‖∞ = max_i |v[i]|
- *
- * maior ← 0
- * para cada valor em v:
- *     se |valor| > maior: maior ← |valor|
- * retorna maior
+ * @param v Vetor de entrada de dimensão n.
+ * 
+ * @return Valor escalar ||v||_inf, propaga NaN caso exista algum elemento inválido.
  */
 double norma_infinito(const Vetor &v) {
   double maior = 0.0;
@@ -85,16 +73,14 @@ double norma_infinito(const Vetor &v) {
   return maior;
 }
 
-/*
- * Pseudocódigo — Resíduo r = b − A x
+/**
+ * @brief Calcula o vetor resíduo r = b - A x 
  *
- * Entrada: A (n×n), b (n), x (n)
- * Saída:   r (n)
- *
- * para i = 0 até n − 1:
- *     s ← Σ_j A[i][j] · x[j]
- *     r[i] ← b[i] − s
- * retorna r
+ * @param A Matriz original dos coeficientes.
+ * @param b Vetor original de termos independentes
+ * @param x Vetor solução obtido pelo método 
+ * 
+ * @return Vetor resíduo r de dimensão n.
  */
 Vetor calcular_residuo(const Matriz &A, const Vetor &b, const Vetor &x) {
   size_t n = b.size();
@@ -113,23 +99,16 @@ Vetor calcular_residuo(const Matriz &A, const Vetor &b, const Vetor &x) {
   return residuo;
 }
 
-/*
- * Pseudocódigo — Critério de parada
+/**
+ * @brief Avalia o critério de parada dos métodos iterativos usando distância absoluta e relativa.
  *
- * Entrada: anterior (n), x (n), TOLERANCIA
- * Saída:   Status
+ * Verifica se há valores não finitos e testa simultaneamente
+ * ||x^(k) - x^(k-1)||_inf < TOLERANCIA e ||x^(k) - x^(k-1)||_inf / max(||x^(k)||_inf, ||x^(k-1)||_inf) < TOLERANCIA.
  *
- * delta ← 0; norma_anterior ← 0; norma_x ← 0
- * para i = 0 até n − 1:
- *     se x[i] não é finito: retorna Divergiu
- *     delta ← max(delta, |x[i] − anterior[i]|)
- *     norma_anterior ← max(norma_anterior, |anterior[i]|)
- *     norma_x ← max(norma_x, |x[i]|)
- *
- * escala ← max(norma_anterior, norma_x)
- * absoluta ← delta < TOLERANCIA
- * relativa ← escala > 0 e delta / escala < TOLERANCIA
- * retorna Convergiu se absoluta e relativa, senão Continuar
+ * @param anterior Vetor solução da iteração anterior x^(k-1).
+ * @param x Vetor solução da iteração atual x^(k).
+ * 
+ * @return Status::Divergiu, Status::Convergiu ou Status::Continuar.
  */
 Status criterio_parada(const Vetor &anterior, const Vetor &x) {
   double delta = 0.0;

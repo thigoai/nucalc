@@ -7,6 +7,19 @@
 #include <stdio.h>
 #include <time.h>
 
+
+/**
+ * @brief Executa um método de interpolação, mede seu tempo e avalia o erro máximo nos pontos tabelados.
+ *
+ * @param metodo Ponteiro para o método de interpolação (Sistema Linear, Lagrange ou Newton).
+ * @param resolver Ponteiro para o resolvedor de sistema linear (ou NULL se não aplicável).
+ * @param f Função real f(x) a ser interpolada.
+ * @param a Limite inferior do intervalo de interpolação.
+ * @param b Limite superior do intervalo de interpolação.
+ * @param grau Grau do polinômio interpolador.
+ * 
+ * @return Struct Metricas contendo tempo (s), erro máximo nos nós, status de convergência e coeficientes.
+ */
 struct Metricas executar_interpolacao(MetodoInterpolacao metodo,
                                       MetodoSistemaLinear resolver, function f,
                                       double a, double b, int grau) {

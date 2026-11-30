@@ -3,25 +3,29 @@
 #include <stdexcept>
 #include <vector>
 
+/**
+ * @brief Aplica uma operação elementar de eliminação em uma célula da matriz ou vetor.
+ *
+ * @param to Valor atual do elemento a ser atualizado.
+ * @param from Valor correspondente na linha pivô.
+ * @param multiplicador Fator de eliminação (m = A[j][i] / A[i][i]).
+ * 
+ * @return Novo valor calculado
+ */
 double atualiza_celula(double to, double from, double multiplicador) {
   return to - from * multiplicador;
 }
 
 namespace eliminacao_gauss {
 
-/*
- * Pseudocódigo — Pivoteamento parcial
+/**
+ * @brief Realiza pivoteamento parcial na coluna i, movendo o maior elemento em módulo para a diagonal.
  *
- * Entrada: A (n×n), b (n), i (etapa atual)
- * Saída:   A e b com a linha de maior |A[k][i]| na posição i
- *
- * p ← i
- * para k = i + 1 até n − 1:
- *     se |A[k][i]| > |A[p][i]|: p ← k
- * se p ≠ i:
- *     troca A[i] ↔ A[p]
- *     troca b[i] ↔ b[p]
- * se A[i][i] = 0: erro "diagonal zerada"
+ * @param A Matriz dos coeficientes
+ * @param b Vetor de termos independentes, permutado junto com A.
+ * @param i Índice da coluna atual.
+ * 
+ * @throws std::runtime_error Se o pivô escolhido for nulo (matriz singular).
  */
 void pivoteamento(Matriz &A, Vetor &b, size_t i) {
   size_t n = b.size();
@@ -43,6 +47,7 @@ void pivoteamento(Matriz &A, Vetor &b, size_t i) {
   }
 }
 
+
 void atualiza_linha(Matriz &A, Vetor &b, size_t from, size_t to,
                     double multiplicador) {
   for (size_t i = 0; i < b.size(); i++) {
@@ -52,6 +57,12 @@ void atualiza_linha(Matriz &A, Vetor &b, size_t from, size_t to,
   b[to] = atualiza_celula(b[to], b[from], multiplicador);
 }
 
+/**
+ * @brief Transforma a matriz A em triangular superior via eliminação progressiva com pivoteamento parcial.
+ *
+ * @param A Matriz dos coeficientes ara triangular superior.
+ * @param b Vetor de termos independentes 
+ */
 void escalonamento(Matriz &A, Vetor &b) {
   size_t n = b.size();
 
@@ -66,19 +77,13 @@ void escalonamento(Matriz &A, Vetor &b) {
   }
 }
 
-/*
- * Pseudocódigo — Eliminação de Gauss
+/**
+ * @brief Resolve o sistema linear A x = b pelo método de Eliminação de Gauss com pivoteamento parcial.
  *
- * Entrada: A (n×n), b (n)
- * Saída:   x (solução de A x = b), iterações, Status
- *
- * para i = 0 até n − 2:                      // etapas de eliminação
- *     pivoteamento(A, b, i)                  // maior |A[k][i]| vai para a
- * linha i pivo ← A[i][i] para j = i + 1 até n − 1: m ← A[j][i] / pivo A[j] ←
- * A[j] − m · A[i] b[j] ← b[j] − m · b[i]
- *
- * x ← retrosubstituicao(A, b)                // A agora é triangular superior
- * retorna x, n − 1, Convergiu
+ * @param A Matriz dos coeficientes, modificada durante o escalonamento.
+ * @param b Vetor de termos independentes, modificado durante o escalonamento.
+ * 
+ * @return Struct Resultado contendo o vetor solução x, n - 1 etapas e Status::Convergiu.
  */
 Resultado metodo(Matriz &A, Vetor &b) {
   size_t n = b.size();
@@ -92,20 +97,15 @@ Resultado metodo(Matriz &A, Vetor &b) {
 
 namespace fatoracao_lu {
 
-/*
- * Pseudocódigo — Pivoteamento parcial na fatoração LU
+/**
+ * @brief Realiza pivoteamento parcial na fatoração LU, permutando U, as colunas já calculadas de L e b.
  *
- * Entrada: U (n×n), L (n×n), b (n), i (etapa atual)
- * Saída:   linhas de U, de L já calculadas e b permutadas
- *
- * p ← i
- * para k = i + 1 até n − 1:
- *     se |U[k][i]| > |U[p][i]|: p ← k
- * se p ≠ i:
- *     troca U[i] ↔ U[p]
- *     troca L[i][0..i−1] ↔ L[p][0..i−1]      // só o que já foi calculado
- *     troca b[i] ↔ b[p]
- * se U[i][i] = 0: erro "diagonal zerada"
+ * @param U Matriz triangular superior em construção 
+ * @param L Matriz triangular inferior em construção 
+ * @param b Vetor de termos independentes (dimensão n), permutado in-place.
+ * @param i Índice da coluna atual
+ * 
+ * @throws std::runtime_error Se o pivô escolhido for nulo.
  */
 void pivoteamento(Matriz &U, Matriz &L, Vetor &b, size_t i) {
   size_t n = b.size();
@@ -153,30 +153,26 @@ void fatoracao(Matriz &L, Matriz &U, Vetor &b) {
   }
 }
 
+/**
+ * @brief Inicializa a diagonal principal da matriz L com 1.0.
+ *
+ * @param L Matriz quadrada (n x n) modificada
+ */
 void inicializar_diagonal_de_l(Matriz &L) {
   for (size_t i = 0; i < L.size(); i++) {
     L[i][i] = 1.0;
   }
 }
 
-/*
- * Pseudocódigo — Fatoração LU com pivoteamento parcial
+/**
+ * @brief Resolve o sistema linear A x = b por Fatoração LU com pivoteamento parcial.
  *
- * Entrada: A (n×n), b (n)
- * Saída:   x (solução de A x = b), iterações, Status
+ * Decompõe PA = LU e resolve sequencialmente L y = Pb e U x = y.
  *
- * U ← A; L ← identidade (n×n)
- * para i = 0 até n − 2:
- *     pivoteamento(U, L, b, i)
- *     pivo ← U[i][i]
- *     para j = i + 1 até n − 1:
- *         m ← U[j][i] / pivo
- *         L[j][i] ← m
- *         U[j] ← U[j] − m · U[i]
- *
- * y ← prosubstituicao(L, b)                  // resolve L y = b
- * x ← retrosubstituicao(U, y)                // resolve U x = y
- * retorna x, n − 1, Convergiu
+ * @param U Matriz dos coeficientes A (n x n), modificada para armazenar U.
+ * @param b Vetor de termos independentes (n), permutado in-place.
+ * 
+ * @return Struct Resultado contendo o vetor solução x, n - 1 etapas e Status::Convergiu.
  */
 Resultado metodo(Matriz &U, Vetor &b) {
   size_t n = b.size();
@@ -194,23 +190,16 @@ Resultado metodo(Matriz &U, Vetor &b) {
 
 namespace gauss_jacobi {
 
-/*
- * Pseudocódigo — Gauss-Jacobi
+/**
+ * @brief Resolve o sistema linear A x = b pelo método iterativo de Gauss-Jacobi.
  *
- * Entrada: A (n×n), b (n)
- * Saída:   x (aproximação), iterações, Status
+ * Parte de x^(0) = 0 e calcula cada novo iterado usando exclusivamente os valores da iteração anterior,
+ * parando quando o critério de parada é satisfeito ou ao atingir MAX_ITERACOES.
  *
- * x ← 0; y ← 0
- * para k = 1 até MAX_ITERACOES:
- *     para i = 0 até n − 1:
- *         s ← Σ_{j≠i} A[i][j] · x[j]         // usa só o iterado anterior x
- *         y[i] ← (b[i] − s) / A[i][i]
- *
- *     status ← criterio_parada(x, y)         // ||y − x|| absoluta e relativa
- *     x ← y
- *     se status ≠ Continuar: retorna x, k, status
- *
- * retorna x, MAX_ITERACOES, MaxIteracoes
+ * @param A Matriz dos coeficientes 
+ * @param b Vetor de termos independentes 
+ * 
+ * @return Struct Resultado com a aproximação x, número de iterações e status final.
  */
 Resultado metodo(const Matriz &A, const Vetor &b) {
   size_t n = b.size();
@@ -246,24 +235,16 @@ Resultado metodo(const Matriz &A, const Vetor &b) {
 
 namespace gauss_seidel {
 
-/*
- * Pseudocódigo — Gauss-Seidel
+/**
+ * @brief Resolve o sistema linear A x = b pelo método iterativo de Gauss-Seidel.
  *
- * Entrada: A (n×n), b (n)
- * Saída:   x (aproximação), iterações, Status
+ * Parte de x^(0) = 0 e atualiza os componentes de x in-place a cada varredura, utilizando
+ * imediatamente os valores recém-calculados até atingir o critério de parada ou MAX_ITERACOES.
  *
- * x ← 0
- * para k = 1 até MAX_ITERACOES:
- *     anterior ← x
- *     para i = 0 até n − 1:
- *         s ← Σ_{j≠i} A[i][j] · x[j]         // usa valores já atualizados
- *         x[i] ← (b[i] − s) / A[i][i]
- *
- *     status ← criterio_parada(anterior, x)  // ||x − anterior|| absoluta e
- *                                            // relativa se status ≠ Continuar:
- *                                            // retorna x, k, status
- *
- * retorna x, MAX_ITERACOES, MaxIteracoes
+ * @param A Matriz dos coeficientes 
+ * @param b Vetor de termos independentes 
+ * 
+ * @return Struct Resultado com a aproximação x, número de iterações e status final.
  */
 Resultado metodo(const Matriz &A, const Vetor &b) {
   size_t n = b.size();

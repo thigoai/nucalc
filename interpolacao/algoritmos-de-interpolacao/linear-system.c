@@ -133,7 +133,14 @@ bool lu(int n, double A[n][n], double B[n], double x[n]) {
 }
 
 /**
- * @brief Gauss-Jacobi
+ * @brief Resolve um sistema linear Ax = B pelo método iterativo de Gauss-Jacobi.
+ *
+ * @param n Dimensão do sistema.
+ * @param A Matriz dos coeficientes (n x n).
+ * @param B Vetor de termos independentes (dimensão n).
+ * @param x Vetor de saída que recebe a solução aproximada.
+ * 
+ * @return true se convergir dentro de TOLERANCIA_ITER e MAX_ITERACOES; false se divergir ou exceder iterações.
  */
 bool jacobi(int n, double A[n][n], double B[n], double x[n]) {
   double x_velho[n];
@@ -173,7 +180,14 @@ bool jacobi(int n, double A[n][n], double B[n], double x[n]) {
 }
 
 /**
- * @brief Gauss-Seidel
+ * @brief Resolve um sistema linear Ax = B pelo método iterativo de Gauss-Seidel.
+ *
+ * @param n Dimensão do sistema.
+ * @param A Matriz dos coeficientes (n x n).
+ * @param B Vetor de termos independentes (dimensão n).
+ * @param x Vetor de saída que recebe a solução aproximada.
+ * 
+ * @return true se convergir dentro de TOLERANCIA_ITER e MAX_ITERACOES; false se divergir ou exceder iterações.
  */
 bool seidel(int n, double A[n][n], double B[n], double x[n]) {
   for (int i = 0; i < n; i++) {
@@ -218,6 +232,12 @@ bool seidel(int n, double A[n][n], double B[n], double x[n]) {
  * Cada ponto i gera a linha: a0 + a1*x_i + a2*x_i^2 + ... = y_i.
  * As potencias sao calculadas por multiplicacoes sucessivas, que sao mais
  * precisas e mais rapidas que pow() nesse caso.
+ * Caso o resolvedor falhe ou não convirja, preenche o vetor de coeficientes com NAN.
+ *
+ * @param grau Grau do polinômio interpolador.
+ * @param pontos Vetor com grau + 1 pontos tabelados (x_i, y_i).
+ * @param resolver Ponteiro para a função resolvedora de sistema linear (gauss, lu, jacobi ou seidel).
+ * @param coeficientes Vetor de saída (tamanho grau + 1) que recebe os coeficientes monomiais de P(x).
  */
 void resolver_sistema_linear(int grau, const Ponto pontos[],
                              MetodoSistemaLinear resolver,
@@ -242,6 +262,7 @@ void resolver_sistema_linear(int grau, const Ponto pontos[],
   }
 }
 
+//Wrapper do método de interpolação via sistema linear para a interface genérica MetodoInterpolacao.
 void interpolacao_sistema_linear(int grau, const Ponto pontos[],
                                  MetodoSistemaLinear resolver,
                                  double coeficientes[]) {

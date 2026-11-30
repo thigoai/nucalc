@@ -34,8 +34,14 @@ void diferencas_divididas(int grau, const Ponto pontos[],
 }
 
 /**
- * @brief Converte a forma de Newton para a forma monomial para poder avaliar
+ * @brief Converte os coeficientes da forma de Newton para a forma monomial padrão.
  *
+ * Expande P(x) = b_0 + b_1(x - x_0) + b_2(x - x_0)(x - x_1) + ... para a_0 + a_1*x + ... + a_n*x^n.
+ *
+ * @param grau Grau do polinômio.
+ * @param pontos Vetor com os pontos tabelados (x_i, y_i).
+ * @param b Vetor de entrada com os coeficientes das diferenças divididas.
+ * @param coeficientes Vetor de saída que recebe os coeficientes na forma monomial.
  */
 static void para_forma_monomial(int grau, const Ponto pontos[],
                                 const double b[], double coeficientes[]) {
