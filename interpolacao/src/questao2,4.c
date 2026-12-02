@@ -207,93 +207,80 @@ Caso encontre o valor de 350 (ou passe por ele). O loop da um curto-circuito
 #define ALVO_C 350.0
 
 // Estima sem imprimir nada. Usa o mesmo método do Sistema Linear (Gauss) que estimar() retorna.
-static double estimativa_rapida(int grau, const int indices[], int ano_alvo) {
-    Ponto pontos[MAX_GRAU + 1];
-    double coef[MAX_GRAU + 1];
+// static double estimativa_rapida(int grau, const int indices[], int ano_alvo) {
+//     Ponto pontos[MAX_GRAU + 1];
+//     double coef[MAX_GRAU + 1];
 
-    montar_pontos(indices, grau + 1, pontos);
-    interpolacao_sistema_linear(grau, pontos, gauss, coef);
+//     montar_pontos(indices, grau + 1, pontos);
+//     interpolacao_sistema_linear(grau, pontos, gauss, coef);
 
-    return avaliar_polinomio(coef, grau, ano_alvo);
+//     return avaliar_polinomio(coef, grau, ano_alvo);
+// }
+
+// // Imprime uma linha e informa se o alvo já foi atingido
+// static bool imprimir_linha_c(int ano, const char *rotulo, double valor) {
+//     bool atingiu = valor >= ALVO_C;
+
+//     printf("  %4d | %-24s | %8.4f | %s\n", ano, rotulo, valor,
+//            atingiu ? "atingiu/passou 350" : "");
+
+//     return atingiu;
+// }
+
+// Monta os pontos invertidos: x = CO2 (ppm), y = ano
+void montar_pontos_inverso(const int indices[], int quantidade, Ponto pontos[]) {
+    for (int i = 0; i < quantidade; i++) {
+        pontos[i].x = valores[indices[i]];
+        pontos[i].y = anos[indices[i]];
+    }
 }
 
-// Imprime uma linha e informa se o alvo já foi atingido
-static bool imprimir_linha_c(int ano, const char *rotulo, double valor) {
-    bool atingiu = valor >= ALVO_C;
-
-    printf("  %4d | %-24s | %8.4f | %s\n", ano, rotulo, valor,
-           atingiu ? "atingiu/passou 350" : "");
-
-    return atingiu;
+void imprimir_polinomio_inverso(int grau, const int indices[], const double coef[]) {
+    printf("    Pontos (CO2, Ano): ");
+    for (int i = 0; i <= grau; i++) {
+        printf("(%d, %d) ", valores[indices[i]], anos[indices[i]]);
+    }
+    printf("\n    Q(y) = ");
+    for (int k = 0; k <= grau; k++) {
+        printf("%+.10g*y^%d ", coef[k], k);
+    }
+    printf("\n");
 }
 
-void questao_c (void){
+void questao_c(void) {
     printf("Questao (C)\n");
-    printf("Determinando em que ano a concentracao atingiu 350 ppm\n");
-    printf("Interpolacao de segundo grau com os 3 pontos mais proximos\n\n");
+    printf("Determinando em que ano a concentracao atingiu %.1f ppm\n", ALVO_C);
+    printf("Interpolacao inversa (reversa) de segundo grau\n");
+    printf("Pontos escolhidos (CO2, Ano): (335, 1990), (370, 2000), (388, 2010)\n\n");
 
     const int grau = 2;
-    int indices_1980[MAX_GRAU + 1] = {2, 3, 4};  // 1980, 1990, 2000
-    int indices_2010[MAX_GRAU + 1] = {3, 4, 5};  // 1990, 2000, 2010
+    int indices[MAX_GRAU + 1] = {3, 4, 5}; // 1990, 2000, 2010
 
-    printf("  %4s | %-24s | %8s | %s\n", "Ano", "Pontos utilizados", "P(x)",
-           "Situacao");
-    printf("  -----|--------------------------|----------|------------------\n");
+    Ponto pontos[MAX_GRAU + 1];
+    double coef[MAX_GRAU + 1];
+    double estimativas[num_metodos_interpolacao];
 
-    int ano_atingido = 0;
-    double valor_atingido = 0.0;
-    const char *pontos_atingidos = NULL;
+    montar_pontos_inverso(indices, grau + 1, pontos);
 
-    // 1991 a 1994: os 3 mais próximos sao 1980, 1990 e 2000
-    // 1995: exatamente no meio, entao duas variacões
-    // 1996 a 1999: os 3 mais próximos sao 1990, 2000 e 2010
-    // O laco para assim que passar de 350 ppm (curto-circuito)
-    for (int ano = 1991; ano <= 1999 && ano_atingido == 0; ano++) {
-        if (ano <= 1994) {
-            double valor = estimativa_rapida(grau, indices_1980, ano);
+    for (int m = 0; m < num_metodos_interpolacao; m++) {
+        metodos_interpolacao[m](grau, pontos, gauss, coef);
 
-            if (imprimir_linha_c(ano, "1980, 1990, 2000", valor)) {
-                ano_atingido = ano;
-                valor_atingido = valor;
-                pontos_atingidos = "1980, 1990, 2000";
-            }
-        } else if (ano == 1995) {
+        printf("    Metodo: %s\n", nomes_metodos_interpolacao[m]);
+        imprimir_polinomio_inverso(grau, indices, coef);
 
-            double v1 = estimativa_rapida(grau, indices_2010, ano);
-            double v2 = estimativa_rapida(grau, indices_1980, ano);
-
-            if (imprimir_linha_c(ano, "V1: 1990, 2000, 2010", v1)) {
-                ano_atingido = ano;
-                valor_atingido = v1;
-                pontos_atingidos = "V1: 1990, 2000, 2010";
-            }
-
-            if (imprimir_linha_c(ano, "V2: 1980, 1990, 2000", v2) &&
-                ano_atingido == 0) {
-                ano_atingido = ano;
-                valor_atingido = v2;
-                pontos_atingidos = "V2: 1980, 1990, 2000";
-            }
-        } else {
-            double valor = estimativa_rapida(grau, indices_2010, ano);
-
-            if (imprimir_linha_c(ano, "1990, 2000, 2010", valor)) {
-                ano_atingido = ano;
-                valor_atingido = valor;
-                pontos_atingidos = "1990, 2000, 2010";
-            }
-        }
+        estimativas[m] = avaliar_polinomio(coef, grau, ALVO_C);
     }
 
-    if (ano_atingido != 0) {
-        printf("\n  Resposta: a concentracao atinge 350 ppm em %d\n", ano_atingido);
-        printf("  Primeira estimativa >= 350 ppm: %.4f ppm (%s)\n",
-               valor_atingido, pontos_atingidos);
-        printf("  Ou seja, o valor 350 esta entre %d e %d.\n\n", ano_atingido - 1,
-               ano_atingido);
-    } else {
-        printf("\n  Nenhum ano de 1991 a 1999 atingiu 350 ppm\n\n");
+    printf("\n    Estimativa do ano para %.1f ppm:\n", ALVO_C);
+    printf("    %-20s | %10s | %s\n", "Metodo", "Q(350)", "Diferenca vs Sistema Linear");
+    printf("    ---------------------|------------|---------------------------\n");
+    for (int m = 0; m < num_metodos_interpolacao; m++) {
+        printf("    %-20s | %10.4f | %.2e\n", nomes_metodos_interpolacao[m],
+               estimativas[m], fabs(estimativas[m] - estimativas[0]));
     }
+
+    printf("\n  Resposta: a concentracao atingiu 350 ppm por volta de %.4f (final de %d)\n\n",
+           estimativas[0], (int)estimativas[0]);
 }
 
 

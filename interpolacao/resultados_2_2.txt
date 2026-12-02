@@ -7,40 +7,40 @@ INTERPOLANDO COM O METODO: Sistema Linear ==================
 --- Grau n = 3 (4 pontos) ---
   Metodo               | Tempo (us) |   Erro nos | Teste
   ---------------------|------------|------------|-----------------
-  Gauss (pivo parcial) |      0.828 |  3.553e-15 | OK
-  LU (pivo parcial)    |      0.733 |  3.553e-15 | OK
-  Gauss-Jacobi         |     44.227 |          - | SEM CONVERGENCIA
-  Gauss-Seidel         |     60.133 |  1.098e-12 | OK
+  Gauss (pivo parcial) |      1.085 |  3.553e-15 | OK
+  LU (pivo parcial)    |      0.739 |  3.553e-15 | OK
+  Gauss-Jacobi         |     34.056 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |     56.109 |  1.098e-12 | OK
 
 --- Grau n = 4 (5 pontos) ---
   Metodo               | Tempo (us) |   Erro nos | Teste
   ---------------------|------------|------------|-----------------
-  Gauss (pivo parcial) |      0.478 |  3.553e-15 | OK
-  LU (pivo parcial)    |      0.640 |  3.553e-15 | OK
-  Gauss-Jacobi         |     34.398 |          - | SEM CONVERGENCIA
-  Gauss-Seidel         |    563.721 |  1.743e-12 | OK
+  Gauss (pivo parcial) |      0.516 |  3.553e-15 | OK
+  LU (pivo parcial)    |      0.613 |  3.553e-15 | OK
+  Gauss-Jacobi         |     32.050 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |    577.994 |  1.743e-12 | OK
 
 --- Grau n = 5 (6 pontos) ---
   Metodo               | Tempo (us) |   Erro nos | Teste
   ---------------------|------------|------------|-----------------
-  Gauss (pivo parcial) |      0.625 |  3.553e-15 | OK
-  LU (pivo parcial)    |      0.691 |  3.553e-15 | OK
-  Gauss-Jacobi         |     35.463 |          - | SEM CONVERGENCIA
-  Gauss-Seidel         |   5991.747 |  2.553e-12 | OK
+  Gauss (pivo parcial) |      0.746 |  3.553e-15 | OK
+  LU (pivo parcial)    |      0.874 |  3.553e-15 | OK
+  Gauss-Jacobi         |     36.646 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |   5353.476 |  2.553e-12 | OK
 
 --- Grau n = 10 (11 pontos) ---
   Metodo               | Tempo (us) |   Erro nos | Teste
   ---------------------|------------|------------|-----------------
-  Gauss (pivo parcial) |      2.076 |  1.776e-15 | OK
-  LU (pivo parcial)    |      2.306 |  1.776e-15 | OK
-  Gauss-Jacobi         |     60.763 |          - | SEM CONVERGENCIA
-  Gauss-Seidel         |  41413.192 |          - | SEM CONVERGENCIA
+  Gauss (pivo parcial) |      1.540 |  1.776e-15 | OK
+  LU (pivo parcial)    |      1.546 |  1.776e-15 | OK
+  Gauss-Jacobi         |     75.724 |          - | SEM CONVERGENCIA
+  Gauss-Seidel         |  33803.658 |          - | SEM CONVERGENCIA
 
 INTERPOLANDO COM O METODO: Lagrange ==================
 
 --- Grau n = 3 (4 pontos) ---
   Metodo: Lagrange
-  Tempo:  0.835 us
+  Tempo:  0.660 us
   Erro:   4.441e-16
   Teste:  OK
 
@@ -62,7 +62,7 @@ INTERPOLANDO COM O METODO: Lagrange ==================
 
 --- Grau n = 4 (5 pontos) ---
   Metodo: Lagrange
-  Tempo:  1.003 us
+  Tempo:  0.892 us
   Erro:   3.553e-15
   Teste:  OK
 
@@ -84,7 +84,7 @@ INTERPOLANDO COM O METODO: Lagrange ==================
 
 --- Grau n = 5 (6 pontos) ---
   Metodo: Lagrange
-  Tempo:  1.383 us
+  Tempo:  1.265 us
   Erro:   1.066e-14
   Teste:  OK
 
@@ -106,7 +106,7 @@ INTERPOLANDO COM O METODO: Lagrange ==================
 
 --- Grau n = 10 (11 pontos) ---
   Metodo: Lagrange
-  Tempo:  5.871 us
+  Tempo:  5.495 us
   Erro:   5.259e-10
   Teste:  OK
 
@@ -130,7 +130,7 @@ INTERPOLANDO COM O METODO: Diferencas divididas ==================
 
 --- Grau n = 3 (4 pontos) ---
   Metodo: Diferencas divididas
-  Tempo:  0.623 us
+  Tempo:  0.645 us
   Erro:   7.105e-15
   Teste:  OK
 
@@ -152,7 +152,7 @@ INTERPOLANDO COM O METODO: Diferencas divididas ==================
 
 --- Grau n = 4 (5 pontos) ---
   Metodo: Diferencas divididas
-  Tempo:  0.236 us
+  Tempo:  0.213 us
   Erro:   5.329e-15
   Teste:  OK
 
@@ -174,7 +174,7 @@ INTERPOLANDO COM O METODO: Diferencas divididas ==================
 
 --- Grau n = 5 (6 pontos) ---
   Metodo: Diferencas divididas
-  Tempo:  0.232 us
+  Tempo:  0.244 us
   Erro:   3.553e-15
   Teste:  OK
 
@@ -196,7 +196,7 @@ INTERPOLANDO COM O METODO: Diferencas divididas ==================
 
 --- Grau n = 10 (11 pontos) ---
   Metodo: Diferencas divididas
-  Tempo:  0.546 us
+  Tempo:  0.543 us
   Erro:   1.776e-15
   Teste:  OK
 

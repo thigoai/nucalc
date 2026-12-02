@@ -6,7 +6,7 @@ INTEPORPOLANDO COM O SISTEMA LINEAR =================================
 
 --- Grau n = 4 (5 pontos) ---
   Metodo: Gauss (pivo parcial)
-  Tempo:  0.678 us
+  Tempo:  0.705 us
   Erro:   7.841e-16
   Teste:  OK
 
@@ -28,7 +28,7 @@ INTEPORPOLANDO COM O SISTEMA LINEAR =================================
 
 --- Grau n = 10 (11 pontos) ---
   Metodo: Gauss (pivo parcial)
-  Tempo:  1.691 us
+  Tempo:  1.890 us
   Erro:   5.756e-13
   Teste:  OK
 
@@ -50,7 +50,7 @@ INTEPORPOLANDO COM O SISTEMA LINEAR =================================
 
 --- Grau n = 15 (16 pontos) ---
   Metodo: Gauss (pivo parcial)
-  Tempo:  3.070 us
+  Tempo:  2.766 us
   Erro:   2.601e-09
   Teste:  OK
 

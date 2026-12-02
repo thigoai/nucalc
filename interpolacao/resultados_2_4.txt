@@ -71,19 +71,26 @@ Terceiro grau. Pontos escolhidos: 1990, 2000, 2010, 2020
   3        |   384.7040 |       3.7040 | 0.9722%
 
 Questao (C)
-Determinando em que ano a concentracao atingiu 350 ppm
-Interpolacao de segundo grau com os 3 pontos mais proximos
+Determinando em que ano a concentracao atingiu 350.0 ppm
+Interpolacao inversa (reversa) de segundo grau
+Pontos escolhidos (CO2, Ano): (335, 1990), (370, 2000), (388, 2010)
 
-   Ano | Pontos utilizados        |     P(x) | Situacao
-  -----|--------------------------|----------|------------------
-  1991 | 1980, 1990, 2000         | 336.8350 | 
-  1992 | 1980, 1990, 2000         | 339.0400 | 
-  1993 | 1980, 1990, 2000         | 341.6150 | 
-  1994 | 1980, 1990, 2000         | 344.5600 | 
-  1995 | V1: 1990, 2000, 2010     | 354.6250 | atingiu/passou 350
-  1995 | V2: 1980, 1990, 2000     | 347.8750 | 
+    Metodo: Sistema Linear
+    Pontos (CO2, Ano): (335, 1990) (370, 2000) (388, 2010) 
+    Q(y) = +2525.357892*y^0 -3.303683738*y^1 +0.005091344714*y^2 
+    Metodo: Lagrange
+    Pontos (CO2, Ano): (335, 1990) (370, 2000) (388, 2010) 
+    Q(y) = +2525.357892*y^0 -3.303683738*y^1 +0.005091344714*y^2 
+    Metodo: Diferencas divididas
+    Pontos (CO2, Ano): (335, 1990) (370, 2000) (388, 2010) 
+    Q(y) = +2525.357892*y^0 -3.303683738*y^1 +0.005091344714*y^2 
 
-  Resposta: a concentracao atinge 350 ppm em 1995
-  Primeira estimativa >= 350 ppm: 354.6250 ppm (V1: 1990, 2000, 2010)
-  Ou seja, o valor 350 esta entre 1994 e 1995.
+    Estimativa do ano para 350.0 ppm:
+    Metodo               |     Q(350) | Diferenca vs Sistema Linear
+    ---------------------|------------|---------------------------
+    Sistema Linear       |  1992.7583 | 0.00e+00
+    Lagrange             |  1992.7583 | 2.27e-13
+    Diferencas divididas |  1992.7583 | 0.00e+00
+
+  Resposta: a concentracao atingiu 350 ppm por volta de 1992.7583 (final de 1992)
 
